@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma routine mobilité</title>
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--fg:#14202a;--mut:#5d6b74;--acc:#0b7d68;--accfg:#fff;--line:#d5dedb;--ring:#d5dedb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232e;--fg:#eef3f4;--mut:#93a3ad;--acc:#3ddcb0;--accfg:#06241c;--line:#26343f;--ring:#26343f;color-scheme:dark}}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.4}
+main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:30px;font-weight:800;margin:8px 0 4px;letter-spacing:-.5px}
+p{margin:0}.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pick{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.pick b{font-size:21px;display:block}
+.pick.next{border:2px solid var(--acc)}
+.tag{display:inline-block;background:var(--acc);color:var(--accfg);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;margin-left:8px;vertical-align:middle}
+.list{margin:10px 0 0;padding:0;list-style:none;font-size:15px;color:var(--mut)}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#000}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:15px;padding:6px 0}
+.bar{height:6px;border-radius:9px;background:var(--line);margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+h2{font-size:26px;font-weight:800;margin:16px 0 0;letter-spacing:-.3px}
+.side{color:var(--acc);font-weight:600;min-height:26px;margin-top:2px}
+.clock{position:relative;width:210px;height:210px;margin:14px auto}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:58px;font-weight:800;font-variant-numeric:tabular-nums}
+.clock .t small{font-size:14px;font-weight:400;color:var(--mut)}
+.ctl{display:flex;justify-content:center;gap:14px;align-items:center}
+.ctl button{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:20px}
+.ctl .main{width:74px;height:74px;background:var(--acc);color:var(--accfg);border:0;font-size:26px}
+.nx{text-align:center;margin-top:18px;font-size:15px}
+.go{display:block;width:100%;background:var(--acc);color:var(--accfg);font-weight:800;border-radius:16px;padding:16px;margin-top:16px;font-size:19px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var S={
+A:{n:"Séance A",s:"Hanches + thorax",ex:[
+["Cercles de hanche","Hip Circles",60,1,"hip-circles"],["Rotations externes de hanche 90/90","90 To 90 Hip External Rotations",180,1,"90-90-hip-external-rotations"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Grenouille active","Active Frog",120,0,"active-frog"],["Ischios à genoux","Kneeling Hamstring Stretch",120,1,"kneeling-hamstring-stretch"],["Passage de l’aiguille","Thread The Needle",120,1,"thread-the-needle"],["Rotations externes d’épaule sur le ventre","Prone Shoulder External Rotations",60,1,"prone-shoulder-external-rotations"],["Squat bras au-dessus de la tête","Overhead Squat",120,0,"overhead-squat"]]},
+B:{n:"Séance B",s:"Chaîne postérieure + hanches",ex:[
+["Haies de hanche","Hip Hurdles",120,1,"hip-hurdles"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Good mornings en marchant","Walking Good Mornings",60,0,"walking-good-mornings"],["Balayage des ischios","Hamstrings Sweep",120,0,"hamstrings-sweep"],["Chevalier vers ischios","The Knight To Hamstring Stretch",120,1,"the-knight-to-hamstring-stretch"],["Rotation grenouille alternée","Alternating Frog Rotation",120,0,"alternating-frog-rotation"],["Livre debout","Standing Book",120,1,"standing-book"],["Rotations externes d’épaule sur le ventre","Prone Shoulder External Rotations",120,1,"prone-shoulder-external-rotations"]]},
+C:{n:"Séance C",s:"Hanches + overhead",ex:[
+["Rotations de hanche debout","Standing Hip Rotations",60,1,"standing-hip-rotations"],["Rotation 90/90","90 To 90 Rotation",120,1,"90-90-rotation"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Ouverture de hanche en T","T Hip Opener",120,1,"t-hip-opener"],["Passage de l’aiguille adducteurs","Adductor Thread The Needle",120,1,"adductor-thread-the-needle"],["Chevalier debout vers ischios","Standing Knight To Hamstring Stretch",120,1,"standing-knight-to-hamstring-stretch"],["Glissés au mur assis","Seated Wall Slides",120,0,"seated-wall-slides"],["Squat bras en l’air au mur","Overhead Squat On Wall",120,0,"overhead-squat-on-wall"]]}};
+var $=function(id){return document.getElementById(id)},app=$("app"),ac=null,wl=null;
+var st={k:"",steps:[],cur:0,phase:"run",end:0,left:0,paused:false,tm:0,lb:-1};
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
+function lastDone(){try{return localStorage.getItem("mob-last")||""}catch(e){return ""}}
+function saveDone(k){try{localStorage.setItem("mob-last",k)}catch(e){}}
+function nextKey(){var o=["A","B","C"],l=lastDone();return l?o[(o.indexOf(l)+1)%3]:"A"}
+function home(){
+ clearInterval(st.tm);var nk=nextKey(),h='<h1>Ma routine mobilité</h1><p class="mut">15 minutes par jour. Choisis ta séance, le reste s’enchaîne tout seul.</p>';
+ ["A","B","C"].forEach(function(k){var s=S[k];h+='<button class="pick'+(k===nk?' next':'')+'" data-k="'+k+'"><b>'+s.n+(k===nk?'<span class="tag">À faire aujourd’hui</span>':'')+'</b><span class="mut">'+s.s+'</span><ul class="list">'+s.ex.map(function(e){return'<li><span>'+e[0]+'</span><span>'+fmt(e[2])+'</span></li>'}).join("")+'</ul></button>'});
+ h+='<p class="mut" style="margin-top:18px;font-size:14px">Pour les exercices sur un seul côté, le minuteur change de côté tout seul à la moitié du temps. Commence par le côté le plus raide.</p>';
+ app.innerHTML=h;
+ Array.prototype.forEach.call(app.querySelectorAll(".pick"),function(b){b.onclick=function(){start(b.getAttribute("data-k"))}});
+}
+function beep(f,d){try{if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function start(k){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){})}catch(e){}
+ st.k=k;st.steps=[];
+ S[k].ex.forEach(function(e,i){
+  if(e[3]){st.steps.push({i:i,d:e[2]/2,side:"Côté droit",prep:3},{i:i,d:e[2]/2,side:"Côté gauche",prep:0})}
+  else st.steps.push({i:i,d:e[2],side:"",prep:3});
+ });
+ go(0);st.tm=setInterval(tick,250);
+}
+function go(n){
+ st.cur=n;var s=st.steps[n];st.phase=s.prep?"prep":"run";st.paused=false;st.lb=-1;
+ st.end=Date.now()+(s.prep?s.prep:s.d)*1000;draw();beep(660,.15);
+}
+function draw(){
+ var s=st.steps[st.cur],e=S[st.k].ex[s.i],nx=st.steps[st.cur+1],ne=nx?S[st.k].ex[nx.i]:null;
+ app.innerHTML='<div class="top"><button id="quit" aria-label="Quitter">✕ Quitter</button><span>Exercice '+(s.i+1)+'/8</span></div><div class="bar"><i id="pb"></i></div>'+
+ '<video class="vid" src="videos/'+e[4]+'.mp4" autoplay muted loop playsinline></video>'+
+ '<h2>'+e[0]+'</h2><p class="side" id="sd"></p>'+
+ '<div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--ring)" stroke-width="6"/><circle id="rg" cx="50" cy="50" r="45" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg><div class="t"><span id="tx"></span><small id="ph"></small></div></div>'+
+ '<div class="ctl"><button id="pv" aria-label="Précédent">⏮</button><button id="pp" class="main" aria-label="Pause">⏸</button><button id="nt" aria-label="Suivant">⏭</button></div>'+
+ '<p class="nx mut">'+(ne?'Ensuite : '+ne[0]+(nx.i===s.i?' ('+nx.side.toLowerCase()+')':''):'Dernier exercice')+'</p>';
+ $("quit").onclick=function(){clearInterval(st.tm);home()};
+ $("pp").onclick=function(){var v=document.querySelector("video");if(st.paused){st.paused=false;st.end=Date.now()+st.left;v&&v.play()}else{st.paused=true;st.left=Math.max(0,st.end-Date.now());v&&v.pause()}$("pp").textContent=st.paused?"▶":"⏸"};
+ $("nt").onclick=function(){nextStep()};
+ $("pv").onclick=function(){go(Math.max(0,st.cur-1))};
+ tick();
+}
+function nextStep(){if(st.cur+1<st.steps.length)go(st.cur+1);else finish()}
+function tick(){
+ if(!$("tx"))return;var s=st.steps[st.cur],ms=st.paused?st.left:st.end-Date.now();
+ if(ms<=0&&!st.paused){if(st.phase==="prep"){st.phase="run";st.end=Date.now()+s.d*1000;st.lb=-1;beep(880,.3);buzz(120);ms=s.d*1000}else{buzz([200,100,200]);beep(990,.4);nextStep();return}}
+ var l=Math.ceil(ms/1000),tot=(st.phase==="prep"?s.prep:s.d);
+ $("tx").textContent=st.phase==="prep"?l:fmt(l);$("ph").textContent=st.phase==="prep"?"Prépare-toi":"restant";
+ $("sd").textContent=st.phase==="prep"?(s.side?"On commence : "+s.side.toLowerCase():""):s.side;
+ $("rg").setAttribute("stroke-dashoffset",(282.7*(1-Math.max(0,ms)/(tot*1000))).toFixed(1));
+ $("pb").style.width=((st.cur+(st.phase==="run"?1-ms/(s.d*1000):0))/st.steps.length*100)+"%";
+ if(st.phase==="run"&&l<=3&&l>0&&st.lb!==l&&!st.paused){st.lb=l;beep(520,.12)}
+}
+function finish(){
+ clearInterval(st.tm);saveDone(st.k);try{wl&&wl.release()}catch(e){}
+ app.innerHTML='<h1>Séance terminée</h1><p class="mut">'+S[st.k].n+' faite. Demain : séance '+nextKey()+'.</p><button class="go" id="ok">Retour</button>';
+ $("ok").onclick=home;
+}
+home();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>

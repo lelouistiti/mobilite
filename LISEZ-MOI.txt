@@ -1,0 +1,12 @@
+MA ROUTINE MOBILITE - appli installable (PWA)
+
+1) Mettre en ligne (gratuit, HTTPS obligatoire pour installer l'appli)
+   Option Netlify : va sur app.netlify.com/drop, glisse tout le dossier (index.html, sw.js, videos/...).
+   Option GitHub Pages : mets le contenu du dossier dans un depot, active Pages.
+
+2) Installer sur ton telephone
+   Ouvre l'adresse dans Chrome, attends 1 minute que les videos se telechargent (environ 40 Mo),
+   puis menu (3 points) > Installer l'application / Ajouter a l'ecran d'accueil.
+   Ensuite elle marche hors ligne.
+
+3) Les videos sont celles de GOWOD : garde l'adresse pour toi, ne la partage pas.
