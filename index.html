@@ -36,11 +36,12 @@ h1{font-family:var(--fd);font-size:26px;font-weight:700;line-height:1.05;margin:
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .mh .eyebrow{margin:0}
 .mh b{font-family:var(--fd);font-weight:700;font-size:15px;color:var(--acc);white-space:nowrap}
-.mbar{display:flex;gap:2px;margin-top:12px}
-.mbar i{flex:1;height:16px;border-radius:4px;background:var(--ring)}
+.mbar{display:flex;align-items:center;gap:3px;height:24px;margin-top:10px}
+.mbar i{flex:1;min-width:0;height:14px;border-radius:3px;background:var(--ring)}
 .mbar i.on{background:var(--acc)}
-.mbar i.today{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--acc)}
-.mfoot{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;font-weight:500;color:var(--mut)}
+.mbar i.today{height:24px;border-radius:4px;background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.mbar i.today.on{background:var(--acc);box-shadow:none}
+.mfoot{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;font-weight:500;color:var(--mut)}
 .pick{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:16px;margin-top:12px}
 .pick b{font-family:var(--fd);font-weight:700;font-size:19px;letter-spacing:-.01em;display:block}
 .pick>.mut{font-size:13.5px}
@@ -52,7 +53,8 @@ h1{font-family:var(--fd);font-size:26px;font-weight:700;line-height:1.05;margin:
 .note{margin-top:18px;font-size:13px}
 .vid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#000}
 .top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:2px 0}
-.top button{background:var(--tint);color:var(--acc);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:none}
+.ic{width:1em;height:1em;display:block;fill:currentColor}
+.top button{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--acc);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:none}
 .bar{height:6px;border-radius:9px;background:var(--ring);margin:10px 0 14px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:9px;background:var(--acc);width:0}
 h2{font-family:var(--fd);font-size:24px;font-weight:700;line-height:1.1;margin:16px 0 0;letter-spacing:-.02em}
@@ -62,8 +64,8 @@ h2{font-family:var(--fd);font-size:24px;font-weight:700;line-height:1.1;margin:1
 .clock .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fd);font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
 .clock .t small{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .ctl{display:flex;justify-content:center;gap:14px;align-items:center}
-.ctl button{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-size:20px}
-.ctl .main{width:74px;height:74px;background:var(--acc);color:var(--accfg);border:0;font-size:26px}
+.ctl button{display:inline-flex;align-items:center;justify-content:center;color:var(--fg);width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-size:20px}
+.ctl .main{color:var(--accfg);width:74px;height:74px;background:var(--acc);color:var(--accfg);border:0;font-size:26px}
 .nx{text-align:center;margin-top:18px;font-size:13.5px}
 .go{display:block;width:100%;background:var(--acc);color:var(--accfg);font-family:var(--fd);font-weight:700;border-radius:16px;padding:16px;margin-top:16px;font-size:17px}
 </style>
@@ -78,6 +80,8 @@ B:{n:"Séance B",s:"Chaîne postérieure + hanches",ex:[
 ["Haies de hanche","Hip Hurdles",120,1,"hip-hurdles"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Good mornings en marchant","Walking Good Mornings",60,0,"walking-good-mornings"],["Balayage des ischios","Hamstrings Sweep",120,0,"hamstrings-sweep"],["Chevalier vers ischios","The Knight To Hamstring Stretch",120,1,"the-knight-to-hamstring-stretch"],["Rotation grenouille alternée","Alternating Frog Rotation",120,0,"alternating-frog-rotation"],["Livre debout","Standing Book",120,1,"standing-book"],["Rotations externes d’épaule sur le ventre","Prone Shoulder External Rotations",120,1,"prone-shoulder-external-rotations"]]},
 C:{n:"Séance C",s:"Hanches + overhead",ex:[
 ["Rotations de hanche debout","Standing Hip Rotations",60,1,"standing-hip-rotations"],["Rotation 90/90","90 To 90 Rotation",120,1,"90-90-rotation"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Ouverture de hanche en T","T Hip Opener",120,1,"t-hip-opener"],["Passage de l’aiguille adducteurs","Adductor Thread The Needle",120,1,"adductor-thread-the-needle"],["Chevalier debout vers ischios","Standing Knight To Hamstring Stretch",120,1,"standing-knight-to-hamstring-stretch"],["Glissés au mur assis","Seated Wall Slides",120,0,"seated-wall-slides"],["Squat bras en l’air au mur","Overhead Squat On Wall",120,0,"overhead-squat-on-wall"]]}};
+function ic(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
+var I={x:ic("M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"),prev:ic("M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"),next:ic("M15.6 5H18v14h-2.4zM5 5.6v12.8L14.4 12z"),pause:ic("M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"),play:ic("M8 4.8v14.4L19.5 12z")};
 var $=function(id){return document.getElementById(id)},app=$("app"),ac=null,wl=null;
 var st={k:"",steps:[],cur:0,phase:"run",end:0,left:0,paused:false,tm:0,lb:-1};
 function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
@@ -119,14 +123,14 @@ function go(n){
 }
 function draw(){
  var s=st.steps[st.cur],e=S[st.k].ex[s.i],nx=st.steps[st.cur+1],ne=nx?S[st.k].ex[nx.i]:null;
- app.innerHTML='<div class="top"><button id="quit" aria-label="Quitter">✕ Quitter</button><span>Exercice '+(s.i+1)+'/8</span></div><div class="bar"><i id="pb"></i></div>'+
+ app.innerHTML='<div class="top"><button id="quit" aria-label="Quitter">'+I.x+'Quitter</button><span>Exercice '+(s.i+1)+'/8</span></div><div class="bar"><i id="pb"></i></div>'+
  '<video class="vid" src="videos/'+e[4]+'.mp4" autoplay muted loop playsinline></video>'+
  '<h2>'+e[0]+'</h2><p class="side" id="sd"></p>'+
  '<div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--ring)" stroke-width="6"/><circle id="rg" cx="50" cy="50" r="45" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg><div class="t"><span id="tx"></span><small id="ph"></small></div></div>'+
- '<div class="ctl"><button id="pv" aria-label="Précédent">⏮</button><button id="pp" class="main" aria-label="Pause">⏸</button><button id="nt" aria-label="Suivant">⏭</button></div>'+
+ '<div class="ctl"><button id="pv" aria-label="Précédent">'+I.prev+'</button><button id="pp" class="main" aria-label="Pause">'+I.pause+'</button><button id="nt" aria-label="Suivant">'+I.next+'</button></div>'+
  '<p class="nx mut">'+(ne?'Ensuite : '+ne[0]+(nx.i===s.i?' ('+nx.side.toLowerCase()+')':''):'Dernier exercice')+'</p>';
  $("quit").onclick=function(){clearInterval(st.tm);home()};
- $("pp").onclick=function(){var v=document.querySelector("video");if(st.paused){st.paused=false;st.end=Date.now()+st.left;v&&v.play()}else{st.paused=true;st.left=Math.max(0,st.end-Date.now());v&&v.pause()}$("pp").textContent=st.paused?"▶":"⏸"};
+ $("pp").onclick=function(){var v=document.querySelector("video");if(st.paused){st.paused=false;st.end=Date.now()+st.left;v&&v.play()}else{st.paused=true;st.left=Math.max(0,st.end-Date.now());v&&v.pause()}$("pp").innerHTML=st.paused?I.play:I.pause;$("pp").setAttribute("aria-label",st.paused?"Reprendre":"Pause")};
  $("nt").onclick=function(){nextStep()};
  $("pv").onclick=function(){go(Math.max(0,st.cur-1))};
  tick();
