@@ -19,11 +19,14 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232e;--fg:#eef3f4;--mut:#93a3ad;--acc:#3ddcb0;--accfg:#06241c;--line:#26343f;--ring:#26343f;color-scheme:dark}}
 :root{--fd:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--tint:color-mix(in srgb,var(--acc) 12%,transparent);--sh:0 6px 18px -12px color-mix(in srgb,var(--acc) 45%,transparent)}
 *{box-sizing:border-box}
-html{height:100%}
+html{height:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
 main{max-width:480px;margin:0 auto;padding:18px 18px 40px}
 p{margin:0}.mut{color:var(--mut)}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:focus{outline:none}
+.ctl button,.top button,.go{transition:transform .12s ease,opacity .12s ease}
+.ctl button:active,.top button:active,.go:active{transform:scale(.94);opacity:.85}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
 .brand img{width:27px;height:27px;border-radius:8px;display:block}
@@ -59,7 +62,9 @@ h1{font-family:var(--fd);font-size:26px;font-weight:700;line-height:1.05;margin:
 .bar i{display:block;height:100%;border-radius:9px;background:var(--acc);width:0}
 h2{font-family:var(--fd);font-size:24px;font-weight:700;line-height:1.1;margin:16px 0 0;letter-spacing:-.02em}
 .side{color:var(--acc);font-weight:600;font-size:14px;min-height:24px;margin-top:4px}
-.clock{position:relative;width:210px;height:210px;margin:14px auto}
+.feel{margin-top:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.4}
+.feel .eyebrow{font-size:10.5px;color:var(--acc);margin:0 0 4px}
+.clock{position:relative;width:196px;height:196px;margin:14px auto}
 .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
 .clock .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--fd);font-size:56px;font-weight:700;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
 .clock .t small{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
@@ -80,6 +85,28 @@ B:{n:"Séance B",s:"Chaîne postérieure + hanches",ex:[
 ["Haies de hanche","Hip Hurdles",120,1,"hip-hurdles"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Good mornings en marchant","Walking Good Mornings",60,0,"walking-good-mornings"],["Balayage des ischios","Hamstrings Sweep",120,0,"hamstrings-sweep"],["Chevalier vers ischios","The Knight To Hamstring Stretch",120,1,"the-knight-to-hamstring-stretch"],["Rotation grenouille alternée","Alternating Frog Rotation",120,0,"alternating-frog-rotation"],["Livre debout","Standing Book",120,1,"standing-book"],["Rotations externes d’épaule sur le ventre","Prone Shoulder External Rotations",120,1,"prone-shoulder-external-rotations"]]},
 C:{n:"Séance C",s:"Hanches + overhead",ex:[
 ["Rotations de hanche debout","Standing Hip Rotations",60,1,"standing-hip-rotations"],["Rotation 90/90","90 To 90 Rotation",120,1,"90-90-rotation"],["Pigeon actif","Active Pigeon",120,1,"active-pigeon"],["Ouverture de hanche en T","T Hip Opener",120,1,"t-hip-opener"],["Passage de l’aiguille adducteurs","Adductor Thread The Needle",120,1,"adductor-thread-the-needle"],["Chevalier debout vers ischios","Standing Knight To Hamstring Stretch",120,1,"standing-knight-to-hamstring-stretch"],["Glissés au mur assis","Seated Wall Slides",120,0,"seated-wall-slides"],["Squat bras en l’air au mur","Overhead Squat On Wall",120,0,"overhead-squat-on-wall"]]}};
+var F={
+"hip-circles":"Tout autour de la hanche et dans le fessier de la jambe qui tourne. Le bassin et le dos ne bougent pas.",
+"90-90-hip-external-rotations":"Fessier et extérieur de la hanche de la jambe avant, en étirement profond.",
+"active-pigeon":"Fessier profond de la jambe avant, et pli de l’aine de la jambe arrière.",
+"active-frog":"Intérieur des cuisses (adducteurs) et aine.",
+"kneeling-hamstring-stretch":"Arrière de la cuisse de la jambe tendue, jusque derrière le genou.",
+"thread-the-needle":"Milieu du dos et entre les omoplates, en rotation. Arrière de l’épaule posée au sol.",
+"prone-shoulder-external-rotations":"Arrière de l’épaule et entre les omoplates. C’est un travail musculaire, pas un étirement.",
+"overhead-squat":"Hanches et chevilles en bas du squat, haut du dos et épaules pour garder les bras en l’air.",
+"hip-hurdles":"Devant et côté de la hanche de la jambe qui passe la haie, fessier de la jambe d’appui.",
+"walking-good-mornings":"Arrière des cuisses à la descente, fessiers à la remontée. Le dos reste plat.",
+"hamstrings-sweep":"Arrière de la cuisse et mollet de la jambe tendue devant.",
+"the-knight-to-hamstring-stretch":"Devant de la hanche de la jambe arrière en fente, puis arrière de la cuisse de la jambe avant en reculant.",
+"alternating-frog-rotation":"Intérieur des cuisses et rotation profonde de la hanche, un côté après l’autre.",
+"standing-book":"Poitrine et devant de l’épaule qui s’ouvrent, milieu du dos en rotation.",
+"standing-hip-rotations":"Tout autour de la hanche de la jambe levée, fessier de la jambe d’appui pour l’équilibre.",
+"90-90-rotation":"Fessiers et rotateurs de hanche : extérieur de la jambe avant, intérieur de la jambe arrière.",
+"t-hip-opener":"Fessier et hanche de la jambe d’appui, arrière de la cuisse en étirement.",
+"adductor-thread-the-needle":"Intérieur de la cuisse de la jambe tendue sur le côté, milieu du dos en rotation.",
+"standing-knight-to-hamstring-stretch":"Devant de la hanche de la jambe arrière, puis arrière de la cuisse de la jambe avant.",
+"seated-wall-slides":"Entre les omoplates et arrière des épaules, poitrine qui s’ouvre. Le bas du dos reste collé au mur.",
+"overhead-squat-on-wall":"Haut du dos et épaules contre le mur, hanches et chevilles en bas du squat."};
 function ic(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'}
 var I={x:ic("M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"),prev:ic("M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"),next:ic("M15.6 5H18v14h-2.4zM5 5.6v12.8L14.4 12z"),pause:ic("M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"),play:ic("M8 4.8v14.4L19.5 12z")};
 var $=function(id){return document.getElementById(id)},app=$("app"),ac=null,wl=null;
@@ -97,6 +124,16 @@ function monthBar(){
  for(var d=1;d<=nd;d++)h+='<i class="'+(days[d]?"on":"")+(d===now.getDate()?" today":"")+'"></i>';
  return '<section class="card month"><div class="mh"><p class="eyebrow">'+name+'</p><b>'+lbl+'</b></div><div class="mbar" role="img" aria-label="'+lbl+' réalisée'+(cnt>1?"s":"")+' en '+name+'">'+h+'</div><div class="mfoot"><span>1</span><span>'+nd+'</span></div></section>';
 }
+function seed(){try{
+ if(localStorage.getItem("mob-seed-1"))return;
+ var l=getLog(),has={},o=["A","B","C"],later=false,d,k;
+ l.forEach(function(e){if(e&&e.d){has[e.d]=1;if(e.d>"2026-12-16")later=true}});
+ for(d=5;d<=16;d++){k="2026-12-"+("0"+d).slice(-2);if(!has[k])l.push({d:k,k:o[(((d-16)%3)+3)%3]})}
+ l.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+ localStorage.setItem("mob-log",JSON.stringify(l));
+ if(!later)localStorage.setItem("mob-last","A");
+ localStorage.setItem("mob-seed-1","1");
+}catch(e){}}
 function nextKey(){var o=["A","B","C"],l=lastDone();return l?o[(o.indexOf(l)+1)%3]:"A"}
 function home(){
  clearInterval(st.tm);var nk=nextKey(),h='<div class="brand"><img src="icon-192.png" alt=""><span>mobilité</span></div><p class="eyebrow">15 minutes par jour</p><h1>Ma routine mobilité</h1><p class="mut sub">Choisis ta séance, le reste s’enchaîne tout seul.</p>'+monthBar();
@@ -125,7 +162,7 @@ function draw(){
  var s=st.steps[st.cur],e=S[st.k].ex[s.i],nx=st.steps[st.cur+1],ne=nx?S[st.k].ex[nx.i]:null;
  app.innerHTML='<div class="top"><button id="quit" aria-label="Quitter">'+I.x+'Quitter</button><span>Exercice '+(s.i+1)+'/8</span></div><div class="bar"><i id="pb"></i></div>'+
  '<video class="vid" src="videos/'+e[4]+'.mp4" autoplay muted loop playsinline></video>'+
- '<h2>'+e[0]+'</h2><p class="side" id="sd"></p>'+
+ '<h2>'+e[0]+'</h2><p class="side" id="sd"></p>'+(F[e[4]]?'<div class="feel"><p class="eyebrow">Où tu dois le sentir</p><p>'+F[e[4]]+'</p></div>':'')+
  '<div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--ring)" stroke-width="6"/><circle id="rg" cx="50" cy="50" r="45" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg><div class="t"><span id="tx"></span><small id="ph"></small></div></div>'+
  '<div class="ctl"><button id="pv" aria-label="Précédent">'+I.prev+'</button><button id="pp" class="main" aria-label="Pause">'+I.pause+'</button><button id="nt" aria-label="Suivant">'+I.next+'</button></div>'+
  '<p class="nx mut">'+(ne?'Ensuite : '+ne[0]+(nx.i===s.i?' ('+nx.side.toLowerCase()+')':''):'Dernier exercice')+'</p>';
@@ -151,7 +188,7 @@ function finish(){
  app.innerHTML='<p class="eyebrow">Bravo</p><h1>Séance terminée</h1><p class="mut sub">'+S[st.k].n+' faite. Demain : séance '+nextKey()+'.</p><button class="go" id="ok">Retour</button>';
  $("ok").onclick=home;
 }
-home();
+seed();home();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
